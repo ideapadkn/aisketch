@@ -1,0 +1,136 @@
+/* Winter look. Active only while <html> has class "winter" (set in the head of index.html: December to February).
+   Everything seasonal lives in assets/winter/ and /qorxat/. */
+.winter{
+  --snow:#EAF1FB;
+  --ink:#081433;--ink-2:#0C1C48;--ink-3:#13285C;
+  --ivory:#F1F5FC;--muted:#AEBBD8;--glaze:#74DAEC;
+  --line-2:rgba(214,228,250,.14);
+}
+.winter .top.stuck{background:rgba(8,20,51,.94)}
+.winter .btn-solid{position:relative;background:var(--saffron);color:#1B1330}
+.winter .btn-solid:hover{background:#FFD07A}
+.winter .btn-solid::before,.winter .phone::before,.winter .form::before,.winter .pack.hot::before,.winter .banner::before{
+  content:"";position:absolute;pointer-events:none;background:url(cap.svg) 50%/100% 100% no-repeat}
+.winter .btn-solid::before{left:8%;right:8%;top:-7px;height:16px}
+.winter .btn-sm::before{top:-6px;height:12px}
+
+/* ===== Hero: Registan square under snow ===== */
+.winter .hero-wrap{background:
+  radial-gradient(1.4px 1.4px at 8% 26%,#fff,transparent),radial-gradient(1px 1px at 17% 15%,#fff,transparent),radial-gradient(1.3px 1.3px at 29% 24%,#fff,transparent),radial-gradient(1px 1px at 41% 16%,#fff,transparent),radial-gradient(1.4px 1.4px at 58% 17%,#fff,transparent),radial-gradient(1px 1px at 88% 21%,#fff,transparent),radial-gradient(1.4px 1.4px at 95% 34%,#fff,transparent),
+  linear-gradient(#081433,#0F2A66 36%,#24529B 70%,#6796D2)}
+.winter .hero-wrap .copy{--muted:#CBD8F0;--line:rgba(241,245,252,.45)}
+.winter .hero-wrap::before{content:"";position:absolute;left:0;right:0;bottom:120px;height:560px;z-index:0;pointer-events:none;
+  background:url(registon.svg) calc(50% + 275px) 100%/1800px auto no-repeat;opacity:.8;
+  -webkit-mask:linear-gradient(90deg,transparent calc(50% - 84px),#000 calc(50% - 40px));mask:linear-gradient(90deg,transparent calc(50% - 84px),#000 calc(50% - 40px))}
+.winter .hero-wrap::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:210px;z-index:0;pointer-events:none;background:url(hills.svg) 50%/100% 100% no-repeat}
+.winter .hero{padding-bottom:84px}
+.winter .stage{z-index:1}
+.winter .stage::before{content:"";position:absolute;left:-26%;top:-22%;width:52%;aspect-ratio:1;z-index:-1;pointer-events:none;background:radial-gradient(circle,#FFF8E6 0 8.6%,rgba(255,248,230,.34) 9%,rgba(190,214,255,.14) 30%,transparent 70%)}
+.winter .hero-wrap>.w-snow{z-index:3}
+.winter .hero-wrap .eyebrow.in{display:none}
+.winter .hero-wrap+.orn{display:none}
+.w-snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+.w-pill{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;padding:9px 18px 9px 13px;border:1px solid rgba(241,245,252,.38);border-radius:999px;background:rgba(8,20,51,.42);color:var(--ivory);font:500 15px/1.3 var(--sans);text-decoration:none;transition:background-color .3s,border-color .3s;--d:.05s}
+.w-pill svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--saffron);stroke-width:1.8;stroke-linecap:round}
+.w-pill::after{content:"→";color:var(--saffron)}
+.w-pill:hover{border-color:var(--saffron);background:rgba(8,20,51,.7)}
+
+.w-archa{position:absolute;z-index:0;width:auto;max-width:none;filter:brightness(.86) saturate(.9);pointer-events:none}
+.w-archa.l{height:68%;left:-13%;bottom:15%}
+.w-archa.r{height:58%;right:-10%;bottom:17%;transform:scaleX(-1)}
+.winter .deck::before{background:radial-gradient(ellipse at 50% 42%,rgba(255,214,140,.5),transparent 62%),linear-gradient(#F6FAFF,#C5D7F0);box-shadow:none}
+.winter .deck::after{background:linear-gradient(rgba(8,20,51,.4),transparent 60%),repeating-linear-gradient(90deg,#6b4226 0 30px,#543219 30px 32px)}
+.winter .carpet{z-index:1;opacity:1}
+.w-rim{position:absolute;left:0;top:33%;width:100%;height:39.6%;z-index:0;overflow:visible}
+.winter .stage::after{content:"";position:absolute;left:-7%;right:-7%;bottom:-4%;height:13%;z-index:1;border-radius:50%;background:radial-gradient(closest-side,#F4F8FE 62%,rgba(226,236,250,.75) 82%,rgba(214,228,247,0))}
+.winter .hint{z-index:2;color:#2B416F;font-weight:500}
+.winter .banner{clip-path:polygon(-6% -22px,106% -22px,100% 74%,50% 100%,0 74%)}
+.winter .banner::before{left:-2%;right:-2%;top:-9px;height:22px;z-index:1}
+
+/* Snow on the characters: a tap shakes it off, then it slowly settles again */
+.fig .w-on{position:absolute;left:50%;bottom:0;height:104.444%;transform:translateX(-50%);opacity:1;transition:opacity 9s ease 5s}
+.shaken .fig .w-on,.fig.shaken .w-on{opacity:0;transition:opacity .15s}
+
+/* ===== Snow-lit bands between the dark ones ===== */
+.winter .marq,.winter #raqamlar,.winter .foot{
+  --ink:#EAF1FB;--ivory:#0C1E4C;--muted:#465A86;--glaze:#0C7F92;--gold:#7E5A17;--line:rgba(12,30,76,.26);--line-2:rgba(12,30,76,.13);
+  background:var(--snow);color:var(--ivory)}
+.winter .marq{border:0;padding:34px 0 26px}
+.winter .marq .ph{color:#21407F}
+.winter .band{border:0}
+.winter #sinab,.winter #roliklar,.winter #ariza{position:relative}
+.winter #sinab>.wrap,.winter #roliklar>.wrap,.winter #ariza>.wrap{position:relative;z-index:1}
+.winter #sinab::before,.winter #roliklar::before,.winter #sinab::after,.winter #ariza::after{content:"";position:absolute;left:0;right:0;pointer-events:none}
+.winter #sinab::before,.winter #roliklar::before{top:-1px;height:clamp(26px,4.6vw,66px);background:url(drip.svg) 50%/100% 100%}
+.winter #sinab::after,.winter #ariza::after{bottom:-1px;height:clamp(34px,6vw,86px);background:url(drift.svg) 50%/100% 100%}
+.winter #sinab{padding-bottom:clamp(140px,17vw,240px)}
+.winter #raqamlar{padding-top:clamp(56px,7vw,96px)}
+.winter .peek{top:-70px}
+
+.winter .phone::before{left:9%;right:9%;top:-17px;height:34px;z-index:1}
+.winter .screen{background:url(registon-m.svg) 50% 74%/330% auto no-repeat,linear-gradient(#0A1A48,#1F4A92 60%,#6796D2)}
+.winter .screen .w-snow{z-index:4}
+.winter .screen::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;z-index:5;pointer-events:none;background:linear-gradient(transparent,rgba(6,14,40,.62) 45%,rgba(6,14,40,.86))}
+.winter .form{position:relative}
+.winter .form::before{left:2%;right:2%;top:-15px;height:30px}
+.winter .pack.hot::before{left:4%;right:4%;top:-13px;height:26px}
+.winter .pack .badge{z-index:1;top:-20px}
+.rim .w-arch{fill:#F3F8FF;stroke:none}
+
+.w-note{margin:-12px 0 26px;max-width:52ch;font-size:16px;color:var(--muted)}
+
+/* ===== Footer: the hedgehog has a real job in winter ===== */
+.winter .foot .orn{display:none}
+.winter #ariza{padding-bottom:clamp(170px,17vw,240px)}
+.winter .sweeper{bottom:14px}
+.winter .sweeper .face{position:relative}
+.winter .sweeper .face::after{content:"";position:absolute;left:-26px;bottom:-3px;width:46px;height:26px;transform-origin:100% 100%;animation:w-puff .9s ease-out infinite;
+  background:radial-gradient(circle at 78% 82%,#fff 0 7px,transparent 8px),radial-gradient(circle at 54% 70%,#fff 0 5px,transparent 6px),radial-gradient(circle at 32% 46%,#F3F8FF 0 3.5px,transparent 4.5px),radial-gradient(circle at 12% 66%,#F3F8FF 0 2.5px,transparent 3.5px),radial-gradient(circle at 60% 26%,#F3F8FF 0 2.5px,transparent 3.5px)}
+@keyframes w-puff{0%{opacity:0;transform:scale(.3)}30%{opacity:1}100%{opacity:0;transform:translate(-14px,-12px) scale(1.15)}}
+
+/* ===== Qorxat: the snow letter a friend opens ===== */
+.letter{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:24px;border:0;background:transparent;color:#0C1E4C;overflow:auto}
+.letter[open]{display:grid}
+.letter::backdrop{background:rgba(6,14,40,.72);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+html:has(.letter[open]){overflow:hidden}
+.q-in{position:relative;z-index:1;width:min(100%,470px);margin:auto;animation:q-drop 1s var(--ease) both}
+@keyframes q-drop{from{opacity:0;transform:translateY(-60px) rotate(-4deg)}}
+.q-who{width:max-content;height:min(34vh,270px);margin:0 auto -46px;filter:drop-shadow(0 14px 14px rgba(0,0,0,.45));animation:bob 3.2s ease-in-out infinite}
+.q-who.hop{animation:hop .6s var(--ease)}
+.q-paper{position:relative;padding:40px 34px 34px;border-radius:26px;background:linear-gradient(#FFFFFF,#E9F1FC);box-shadow:0 40px 90px rgba(0,0,0,.5);text-align:center}
+.q-paper::before{content:"";position:absolute;left:4%;right:4%;top:-17px;height:36px;background:url(cap.svg) 50%/100% 100%}
+.q-paper .eyebrow{color:#7E5A17}
+.q-paper h3{font-size:clamp(32px,8vw,42px);line-height:1.06;margin:12px 0 18px;overflow-wrap:anywhere}
+.q-fold{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .8s var(--ease),opacity .6s .25s}
+.q-fold>div{overflow:hidden;margin:0 -12px;padding:0 12px}
+.letter.open .q-fold{grid-template-rows:1fr;opacity:1}
+.q-verse{padding:4px 0 18px;font:italic 500 clamp(21px,5.4vw,25px)/1.34 var(--serif);white-space:pre-line}
+.q-rule{padding:16px 0 12px;border-top:1px dashed rgba(12,30,76,.3);font-size:15px;line-height:1.5;color:#465A86}
+.q-paper .btns{justify-content:center;gap:16px 26px;padding:10px 0 8px}
+.q-paper .link{border-color:rgba(12,30,76,.35)}
+.letter .w-snow{position:fixed}
+.letter.open .q-open{display:none}
+.letter:not(.open) .q-fold{visibility:hidden}
+
+@media (max-width:1240px){
+  .w-archa.l{left:-6%}.w-archa.r{right:-4%}
+  .winter .hero-wrap::before{background-position:calc(50% + 23vw) 100%;background-size:1400px auto}
+  .winter .stage::before{left:-7%}
+}
+@media (max-width:900px){
+  .winter .hero-wrap{background:
+    radial-gradient(1.4px 1.4px at 12% 21%,#fff,transparent),radial-gradient(1px 1px at 47% 13%,#fff,transparent),radial-gradient(1.4px 1.4px at 93% 33%,#fff,transparent),
+    linear-gradient(#081433,#0F2A66 40%,#24529B 72%,#6796D2)}
+  .winter .hero-wrap::before{bottom:96px;background:url(registon-m.svg) 50% 100%/1180px auto no-repeat;-webkit-mask:none;mask:none}
+  .winter .hero-wrap::after{height:150px}
+  .winter .hero{padding-bottom:64px}
+  .winter .stage::before{left:auto;right:-20%;top:-39%}
+  .w-pill{margin-bottom:18px;font-size:14px}
+}
+@media (max-width:560px){
+  .w-archa.l{left:-9%}.w-archa.r{right:-7%}
+  .winter .tabs button{padding:11px 14px;font-size:14px}
+  .q-paper{padding:36px 22px 28px}
+  .q-paper .btn{width:100%}
+}

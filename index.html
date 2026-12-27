@@ -11,12 +11,22 @@
 <meta property="og:description" content="3D AI multfilmlar: brendingiz uchun reklama va jonli saytlar.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://aisketch.uz">
-<meta property="og:image" content="https://aisketch.uz/logo.jpg">
+<meta property="og:image" content="https://aisketch.uz/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.jpg">
 <link rel="apple-touch-icon" href="assets/icon.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Unbounded:wght@500;600&display=swap" rel="stylesheet">
+<script>
+/* Winter look: December to February, Tashkent time. ?season=winter or ?season=off previews it on any day; a snow letter (?qorxat=) always opens in winter. */
+(function(){
+  var q=new URLSearchParams(location.search),s=q.get("season"),m=+new Intl.DateTimeFormat("en",{timeZone:"Asia/Tashkent",month:"numeric"}).format(new Date());
+  if(q.has("qorxat")||(s?s==="winter":m===12||m<3)) document.documentElement.classList.add("winter");
+})();
+</script>
 <style>
 /* Registan at night: lapis, glaze, plaster and a little gold; the stage adds saffron light and carpet red */
 :root{
@@ -113,7 +123,7 @@ button.link{font:inherit;font-weight:500;color:inherit;background:none;border:0;
 .arch .l{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.4s var(--ease) .2s forwards;animation-play-state:paused}
 .ready .arch .l{animation-play-state:running}
 @keyframes draw{to{stroke-dashoffset:0}}
-.spot{position:absolute;top:-14%;width:42%;height:116%;z-index:1;pointer-events:none;background:linear-gradient(rgba(255,214,140,.24),rgba(255,214,140,.05) 68%,transparent);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);mix-blend-mode:screen;filter:blur(16px);transform-origin:50% 0;transition:transform 1s var(--ease)}
+.spot{position:absolute;top:-14%;width:42%;height:116%;z-index:1;pointer-events:none;background:linear-gradient(transparent,rgba(255,214,140,.28) 16%,rgba(255,214,140,.07) 62%,transparent 94%);-webkit-mask:conic-gradient(from 163deg at 50% 0,transparent,#000 13deg 21deg,transparent 34deg);mask:conic-gradient(from 163deg at 50% 0,transparent,#000 13deg 21deg,transparent 34deg);mix-blend-mode:screen;transform-origin:50% 0;transition:transform 1s var(--ease)}
 .spot-l{left:6%;transform:rotate(calc(-17deg + var(--mx) * 5deg))}
 .spot-r{right:6%;transform:rotate(calc(17deg + var(--mx) * 5deg))}
 .deck{position:absolute;left:2%;right:2%;bottom:1%;height:25%;z-index:1}
@@ -130,12 +140,14 @@ button.link{font:inherit;font-weight:500;color:inherit;background:none;border:0;
 
 .actor{position:absolute;left:var(--x);bottom:var(--b);height:var(--h);z-index:var(--z);padding:0;border:0;background:none;pointer-events:none;-webkit-tap-highlight-color:transparent;
   transform:translateX(-50%) translate3d(calc(var(--mx,0) * var(--dp,1) * 16px),calc(var(--my,0) * var(--dp,1) * 6px),0);transition:transform .8s var(--ease)}
-.actor img{display:block;height:100%;width:auto;max-width:none;transform-origin:50% 100%;animation:bob var(--t,3.6s) ease-in-out var(--dl,0s) infinite;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5)) brightness(var(--lit,1))}
+.fig{position:relative;display:block;height:100%;transform-origin:50% 100%}
+.fig img{display:block;height:100%;width:auto;max-width:none}
+.actor .fig{animation:bob var(--t,3.6s) ease-in-out var(--dl,0s) infinite;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5)) brightness(var(--lit,1))}
 .actor::before{content:"";position:absolute;left:14%;right:14%;bottom:-2%;height:6%;border-radius:50%;background:radial-gradient(rgba(0,0,0,.6),transparent 70%)}
 .actor:focus-visible{outline:1px dashed var(--gold);outline-offset:6px;border-radius:14px}
 /* Only the body takes taps: the transparent corners of an image would steal clicks from whoever stands behind */
 .actor .hit{position:absolute;inset:6% var(--hr,22%) 3% var(--hl,22%);border-radius:45%;pointer-events:auto;cursor:pointer}
-.actor.hop img{animation:hop .6s var(--ease)}
+.actor.hop .fig{animation:hop .6s var(--ease)}
 .actor.talk{z-index:10}
 @keyframes bob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1.4%) scale(1.004,1.012)}}
 @keyframes hop{30%{transform:translateY(-9%) scale(.98,1.04)}62%{transform:translateY(0) scale(1.04,.96)}}
@@ -204,7 +216,7 @@ h2{font-size:clamp(40px,4.8vw,68px);line-height:1.02}
 .screen .deck{left:-8%;right:-8%;bottom:7%;height:21%}
 .screen .spot{top:-6%;width:70%;height:90%}
 .screen .spot-l{left:-12%}.screen .spot-r{right:-12%}
-.singer{position:absolute;left:0;right:0;bottom:16%;z-index:3;height:46%;width:auto;max-width:none;margin-inline:auto;transform-origin:50% 100%;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55));animation:bob 3.2s ease-in-out infinite}
+.singer{position:absolute;left:50%;bottom:16%;z-index:3;height:46%;translate:-50% 0;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55));animation:bob 3.2s ease-in-out infinite}
 .singer.hop{animation:hop .6s var(--ease)}
 .subs{position:absolute;left:14px;right:52px;bottom:70px;z-index:6;min-height:2.7em;font:700 15px/1.35 var(--sans);color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.85)}
 .subs .nm{color:var(--saffron)}
@@ -217,6 +229,7 @@ h2{font-size:clamp(40px,4.8vw,68px);line-height:1.02}
 .ig-foot span{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;opacity:.9}
 
 /* ===== Numbers ===== */
+#raqamlar{overflow-x:clip}
 #raqamlar .wrap{position:relative}
 .peek{position:absolute;right:-30px;top:-120px;z-index:2;width:150px;pointer-events:none;transform:translateX(40px) rotate(8deg);opacity:0;transition:transform 1s var(--ease),opacity .6s}
 .peek.seen{transform:none;opacity:1}
@@ -316,6 +329,12 @@ html:has(.viewer[open]){overflow:hidden}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .tile{position:relative;display:flex;flex-direction:column;min-width:0;min-height:400px;padding:24px;border:1px solid var(--line-2);border-radius:28px;background:linear-gradient(180deg,rgba(239,231,216,.045),rgba(239,231,216,.01))}
 .tile .area{position:relative;flex:1;min-height:200px;margin-bottom:22px;border-radius:18px;background:radial-gradient(80% 70% at 50% 60%,rgba(60,200,208,.12),transparent 70%)}
+@supports (grid-template-rows:subgrid){
+  .tile{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;min-height:0}
+  .tiles{grid-auto-rows:auto;row-gap:0}
+  .tile .area{min-height:230px}
+  .tile{margin-bottom:20px}
+}
 .tile h3{font-size:26px;line-height:1.1;margin-bottom:8px}
 .tile p{font-size:15px;color:var(--muted)}
 .doppi{position:absolute;inset:0;cursor:crosshair;touch-action:pan-y}
@@ -415,9 +434,11 @@ footer nav a:hover{color:var(--gold)}
   .bar{gap:16px}
   .nav{display:none}
   .lang{margin-left:auto}
-  .hero{grid-template-columns:1fr;min-height:0;gap:28px;padding-block:72px 64px}
+  .hero{grid-template-columns:1fr;min-height:0;gap:20px;padding-block:64px}
   .stage{max-width:520px;margin:0 auto;width:100%}
-  .lede{margin:24px 0 32px}
+  .hero .eyebrow{margin-bottom:18px}
+  .lede{font-size:17px;line-height:1.5;margin:18px 0 24px}
+  .hero .btns{gap:14px 24px}
   .sec-head{grid-template-columns:1fr;margin-bottom:40px}
   .demo,.stats,.faq-grid,.brief-grid{grid-template-columns:1fr}
   .demo{gap:48px}
@@ -449,8 +470,11 @@ footer nav a:hover{color:var(--gold)}
   .tiles{grid-template-columns:1fr}
   .tile{min-height:340px}
   .say{max-width:170px;font-size:13px;padding:8px 11px}
+  .stage{margin-top:34px}
+  .stage .banner{top:-9%}
 }
 @media (max-width:420px){.top .brand span{display:none}}
+@media (max-width:380px){.stage .banner{max-width:92%}.stage .banner span{padding-inline:14px;letter-spacing:.08em}}
 .hero>*,.demo>*,.ads-head>*{min-width:0}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -459,6 +483,7 @@ footer nav a:hover{color:var(--gold)}
   .sweeper{left:24px}
 }
 </style>
+<link rel="stylesheet" href="assets/winter/winter.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -485,7 +510,7 @@ footer nav a:hover{color:var(--gold)}
 
 <main>
 <div class="hero-wrap">
-  <div class="garland" aria-hidden="true"><svg viewBox="0 0 1000 110" preserveAspectRatio="none"><path d="M-10 8Q120 92 250 22T500 26T750 22T1010 8"/></svg></div>
+  <div class="garland" aria-hidden="true"><svg viewBox="0 0 1000 110" preserveAspectRatio="none"><path d="M-10 14Q125 96 250 14Q375 96 500 14Q625 96 750 14Q875 96 1010 14"/></svg></div>
   <div class="wrap hero">
     <div class="copy">
       <p class="eyebrow in">Instagram · @aisketchuz</p>
@@ -513,11 +538,11 @@ footer nav a:hover{color:var(--gold)}
       <i class="spot spot-l" aria-hidden="true"></i><i class="spot spot-r" aria-hidden="true"></i>
       <a class="banner" href="#sinab"><span id="bannerText">Brendingiz shu yerda</span></a>
       <div class="deck" aria-hidden="true"><i class="carpet"></i></div>
-      <button class="actor" type="button" data-who="gorilla" style="--x:15%;--b:20%;--h:49%;--z:1;--dp:.35;--lit:.82;--t:4.1s;--dl:-.4s"><span class="say" aria-hidden="true"></span><span class="hit"></span><img src="assets/cast/full/gorilla-sm.webp" srcset="assets/cast/full/gorilla-sm.webp 1x, assets/cast/full/gorilla.webp 2x" alt="" width="612" height="900"></button>
-      <button class="actor" type="button" data-who="yolbars" style="--x:86%;--b:20%;--h:49%;--z:1;--dp:.35;--lit:.82;--t:3.8s;--dl:-2.8s"><span class="say" aria-hidden="true"></span><span class="hit"></span><img src="assets/cast/full/yolbars-sm.webp" srcset="assets/cast/full/yolbars-sm.webp 1x, assets/cast/full/yolbars.webp 2x" alt="" width="707" height="900"></button>
-      <button class="actor" type="button" data-who="ordak" style="--x:29%;--b:8%;--h:55%;--z:3;--dp:.8;--t:3.5s;--dl:-.6s"><span class="say" aria-hidden="true"></span><span class="hit"></span><img src="assets/cast/full/ordak-sm.webp" srcset="assets/cast/full/ordak-sm.webp 1x, assets/cast/full/ordak.webp 2x" alt="" width="581" height="900"></button>
-      <button class="actor" type="button" data-who="quyon" style="--x:73%;--b:7%;--h:60%;--z:3;--dp:.8;--t:3.7s;--dl:-1.7s"><span class="say" aria-hidden="true"></span><span class="hit"></span><img src="assets/cast/full/quyon-sm.webp" srcset="assets/cast/full/quyon-sm.webp 1x, assets/cast/full/quyon.webp 2x" alt="" width="435" height="900"></button>
-      <button class="actor" type="button" data-who="sher" style="--x:51%;--b:10%;--h:58%;--z:4;--dp:1;--t:3.4s"><span class="say" aria-hidden="true"></span><span class="hit"></span><img src="assets/cast/full/sher-sm.webp" srcset="assets/cast/full/sher-sm.webp 1x, assets/cast/full/sher.webp 2x" alt="" width="740" height="900"></button>
+      <button class="actor" type="button" data-who="gorilla" style="--x:15%;--b:20%;--h:49%;--z:1;--dp:.35;--lit:.82;--t:4.1s;--dl:-.4s"><span class="say" aria-hidden="true"></span><span class="hit"></span><span class="fig"><img src="assets/cast/full/gorilla-sm.webp" srcset="assets/cast/full/gorilla-sm.webp 1x, assets/cast/full/gorilla.webp 2x" alt="" width="612" height="900"></span></button>
+      <button class="actor" type="button" data-who="yolbars" style="--x:86%;--b:20%;--h:49%;--z:1;--dp:.35;--lit:.82;--t:3.8s;--dl:-2.8s"><span class="say" aria-hidden="true"></span><span class="hit"></span><span class="fig"><img src="assets/cast/full/yolbars-sm.webp" srcset="assets/cast/full/yolbars-sm.webp 1x, assets/cast/full/yolbars.webp 2x" alt="" width="707" height="900"></span></button>
+      <button class="actor" type="button" data-who="ordak" style="--x:29%;--b:8%;--h:55%;--z:3;--dp:.8;--t:3.5s;--dl:-.6s"><span class="say" aria-hidden="true"></span><span class="hit"></span><span class="fig"><img src="assets/cast/full/ordak-sm.webp" srcset="assets/cast/full/ordak-sm.webp 1x, assets/cast/full/ordak.webp 2x" alt="" width="581" height="900"></span></button>
+      <button class="actor" type="button" data-who="quyon" style="--x:73%;--b:7%;--h:60%;--z:3;--dp:.8;--t:3.7s;--dl:-1.7s"><span class="say" aria-hidden="true"></span><span class="hit"></span><span class="fig"><img src="assets/cast/full/quyon-sm.webp" srcset="assets/cast/full/quyon-sm.webp 1x, assets/cast/full/quyon.webp 2x" alt="" width="435" height="900"></span></button>
+      <button class="actor" type="button" data-who="sher" style="--x:51%;--b:10%;--h:58%;--z:4;--dp:1;--t:3.4s"><span class="say" aria-hidden="true"></span><span class="hit"></span><span class="fig"><img src="assets/cast/full/sher-sm.webp" srcset="assets/cast/full/sher-sm.webp 1x, assets/cast/full/sher.webp 2x" alt="" width="740" height="900"></span></button>
       <p class="hint"><i></i><span data-i18n="hint">Qahramonlarni bosing</span></p>
     </div>
   </div>
@@ -565,7 +590,7 @@ footer nav a:hover{color:var(--gold)}
           <i class="spot spot-l"></i><i class="spot spot-r"></i>
           <div class="banner"><span id="phoneBanner">Shirin Choy</span></div>
           <div class="deck"><i class="carpet"></i></div>
-          <img class="singer" id="phoneSinger" src="assets/cast/full/sher-sm.webp" srcset="assets/cast/full/sher-sm.webp 1x, assets/cast/full/sher.webp 2x" alt="" width="740" height="900">
+          <span class="fig singer" id="phoneSinger"><img src="assets/cast/full/sher-sm.webp" srcset="assets/cast/full/sher-sm.webp 1x, assets/cast/full/sher.webp 2x" alt="" width="740" height="900"></span>
           <p class="subs" id="subs"></p>
           <div class="ig-side" aria-hidden="true">
             <span><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.2C1 8.6 3 5 6.6 5c2 0 3.4 1.1 4.2 2.4h.4C12 6.1 13.4 5 15.4 5 19 5 21 8.6 19.6 11.8 17.5 16.4 12 21 12 21z"/></svg></span>
@@ -687,7 +712,7 @@ footer nav a:hover{color:var(--gold)}
         <p data-i18n="f1p">Logotipingiz harakatlanadi va tegishga javob beradi. Doppiga tegib ko'ring.</p>
       </div>
       <div class="tile">
-        <div class="area"><button class="actor" type="button" data-who="mascot" style="--t:3.6s"><span class="say" aria-hidden="true"></span><span class="hit"></span><img src="assets/cast/full/kapibara-sm.webp" srcset="assets/cast/full/kapibara-sm.webp 1x, assets/cast/full/kapibara.webp 2x" alt="" width="568" height="900" loading="lazy"></button></div>
+        <div class="area"><button class="actor" type="button" data-who="mascot" style="--t:3.6s"><span class="say" aria-hidden="true"></span><span class="hit"></span><span class="fig"><img src="assets/cast/full/kapibara-sm.webp" srcset="assets/cast/full/kapibara-sm.webp 1x, assets/cast/full/kapibara.webp 2x" alt="" width="568" height="900" loading="lazy"></span></button></div>
         <h3 data-i18n="f2h">Qahramon-maskot</h3>
         <p data-i18n="f2p">Brendingiz qahramoni mijozlarni kutib oladi va gapiradi. Kapibarani bosing.</p>
       </div>
@@ -818,6 +843,7 @@ footer nav a:hover{color:var(--gold)}
 </main>
 
 <div class="lane" aria-hidden="true"><button class="sweeper" type="button" data-who="tipratikan" tabindex="-1"><span class="say"></span><span class="face"><img src="assets/cast/full/tipratikan.webp" alt="" width="229" height="392" loading="lazy"></span></button></div>
+<div class="foot">
 <div class="orn" aria-hidden="true"></div>
 <div class="wrap">
   <footer>
@@ -830,6 +856,7 @@ footer nav a:hover{color:var(--gold)}
     </nav>
     <span>© 2026 aisketch.uz</span>
   </footer>
+</div>
 </div>
 
 <dialog class="viewer" id="viewer" aria-labelledby="vName">
@@ -1065,11 +1092,12 @@ document.querySelectorAll("[data-who]").forEach(el=>el.addEventListener("click",
 })();
 
 /* ===== Phrase marquee ===== */
-(function(){
-  const a=["Yo'ldaman!","Qimmat, aka!","Orqaga o'ting!","Qachon uylanasan?","Hozir, besh minut!","Yana tirbandlik!","Choy ichamiz!","Telefon o'chib qoldi","Kim to'g'ri?","Voy-voy-voy!"];
-  let h="";for(let k=0;k<2;k++)a.forEach(t=>{h+=`<span class="ph">«${t}»</span><span class="sep"></span>`;});
-  document.getElementById("row1").innerHTML=h;
-})();
+const PHRASES=["Yo'ldaman!","Qimmat, aka!","Orqaga o'ting!","Qachon uylanasan?","Hozir, besh minut!","Yana tirbandlik!","Choy ichamiz!","Telefon o'chib qoldi","Kim to'g'ri?","Voy-voy-voy!"];
+function renderPhrases(list){
+  const one=list.map(t=>`<span class="ph">«${t}»</span><span class="sep"></span>`).join("");
+  document.getElementById("row1").innerHTML=one+one;
+}
+renderPhrases(PHRASES);
 
 /* ===== Reels: the most viewed clips, saved from Instagram on every deploy; the hand-picked cards fill any gap ===== */
 (function(){
@@ -1194,11 +1222,13 @@ const DEMO_T={
       name:{label:"На чьё имя?",ph:"Sardor",send:"Заказать эту песню",ex:["Dilshod","Sevara","Jasur","Malika","Bobur"]},
       vocal:"Вокал",audio:"Оригинальный звук",banner:"Здесь ваш бренд",empty:"Сначала напишите название.",sent:"Открыли Telegram с готовым текстом — нажмите «Отправить»."}
 };
+// What each tab sings and what its main button does; assets/winter/winter.js adds the snow letter.
+const LISTS={brand:JINGLES,name:SONGS},SEND={};
 const nameIn=document.getElementById("nameIn");
 let mode="brand",offset=0,pick=null,current=null,subT=null,lastKey="",heroBrand="";
 try{heroBrand=localStorage.getItem("brand")||""}catch(e){}
 const hash=s=>{let h=2166136261;for(const ch of s.toLowerCase()){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0};
-const cleanName=v=>{v=v.replace(mode==="brand"?/[^\p{L}\p{N}'ʻʼ‘’&.\- ]/gu:/[^\p{L}'ʻʼ‘’ -]/gu,"").replace(/\s+/g," ").trim();return v?v.charAt(0).toUpperCase()+v.slice(1):""};
+const cleanName=(v,brand=mode==="brand")=>{v=v.replace(brand?/[^\p{L}\p{N}'ʻʼ‘’&.\- ]/gu:/[^\p{L}'ʻʼ‘’ -]/gu,"").replace(/\s+/g," ").trim();return v?v.charAt(0).toUpperCase()+v.slice(1):""};
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function karaoke(N,text){
   const el=document.getElementById("subs"),bar=document.getElementById("tick"),lines=text.split("\n"),nm=esc(N);
@@ -1214,13 +1244,14 @@ function renderDemo(animate=true){
   document.getElementById("nameLabel").textContent=m.label;
   nameIn.placeholder=m.ph;
   document.getElementById("sendLabel").textContent=m.send;
-  const h=(hash(N)+offset*2654435761)>>>0,list=mode==="brand"?JINGLES:SONGS;
-  const s=list[h%list.length],g=pick||SINGERS[(h>>>3)%SINGERS.length],st=STYLES[(h>>>7)%STYLES.length];
+  const h=(hash(N)+offset*2654435761)>>>0,list=LISTS[mode];
+  const i=h%list.length,s=list[i],g=pick||SINGERS[(h>>>3)%SINGERS.length],st=STYLES[(h>>>7)%STYLES.length];
   const key=[mode,N,offset,g[0]].join("|"),changed=key!==lastKey;lastKey=key;
-  current={N,typed,s,g,st};
+  current={N,typed,s,g,st,i};
   const singer=document.getElementById("phoneSinger");
   if(singer.dataset.s!==g[0]){
-    singer.dataset.s=g[0];singer.srcset=`assets/cast/full/${g[0]}-sm.webp 1x, assets/cast/full/${g[0]}.webp 2x`;singer.src=`assets/cast/full/${g[0]}-sm.webp`;
+    const im=singer.querySelector("img");
+    singer.dataset.s=g[0];im.srcset=`assets/cast/full/${g[0]}-sm.webp 1x, assets/cast/full/${g[0]}.webp 2x`;im.src=`assets/cast/full/${g[0]}-sm.webp`;
     singer.classList.remove("hop");void singer.offsetWidth;singer.classList.add("hop");
   }
   document.getElementById("phoneBanner").textContent=N;
@@ -1245,6 +1276,20 @@ function onType(){
   }
   renderDemo(true);
 }
+function setMode(m){
+  if(m===mode)return;
+  mode=m;offset=0;nameIn.value="";
+  document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-selected",x.dataset.mode===m));
+  renderDemo(true);
+}
+document.querySelector(".tabs").addEventListener("click",e=>{const b=e.target.closest("[data-mode]");if(b) setMode(b.dataset.mode);});
+SEND.name=(c,st)=>toDirect(`Salom! ${c.N} ismiga qo'shiq kerak 🎵 (${c.s.uz}, ${c.g[1]}, ${c.st[0]})`,st);
+SEND.brand=(c,st)=>{
+  const msg=lang==="ru"
+    ?`Здравствуйте! Нужна песня о бренде «${c.N}» 🎵\nПесня: ${c.s.ru}\nВокал: ${c.g[2]}\nСтиль: ${c.st[1]}\n(aisketch.uz)`
+    :`Salom! «${c.N}» uchun brend qo'shig'i kerak 🎵\nQo'shiq: ${c.s.uz}\nVokal: ${c.g[1]}\nUslub: ${c.st[0]}\n(aisketch.uz)`;
+  copyText(msg);openChat(tgLink(msg));st.textContent=DEMO_T[lang].sent;
+};
 (function(){
   const box=document.getElementById("singers");
   SINGERS.forEach(([id])=>{
@@ -1254,12 +1299,6 @@ function onType(){
     b.onclick=()=>{pick=SINGERS.find(x=>x[0]===id);renderDemo(true);};
     box.append(b);
   });
-  document.querySelectorAll("[data-mode]").forEach(tab=>tab.onclick=()=>{
-    if(tab.dataset.mode===mode)return;
-    mode=tab.dataset.mode;offset=0;nameIn.value="";
-    document.querySelectorAll("[data-mode]").forEach(x=>x.setAttribute("aria-selected",x===tab));
-    renderDemo(true);
-  });
   let deb;
   nameIn.addEventListener("input",()=>{offset=0;clearTimeout(deb);deb=setTimeout(onType,200);});
   document.getElementById("nextBtn").onclick=()=>{offset++;pick=null;renderDemo(true);};
@@ -1267,11 +1306,7 @@ function onType(){
     const st=document.getElementById("status"),t=DEMO_T[lang],c=current;
     st.classList.remove("err");
     if(!c.typed){st.classList.add("err");st.textContent=t.empty;nameIn.focus();return;}
-    if(mode==="name"){toDirect(`Salom! ${c.N} ismiga qo'shiq kerak 🎵 (${c.s.uz}, ${c.g[1]}, ${c.st[0]})`,st);return;}
-    const msg=lang==="ru"
-      ?`Здравствуйте! Нужна песня о бренде «${c.N}» 🎵\nПесня: ${c.s.ru}\nВокал: ${c.g[2]}\nСтиль: ${c.st[1]}\n(aisketch.uz)`
-      :`Salom! «${c.N}» uchun brend qo'shig'i kerak 🎵\nQo'shiq: ${c.s.uz}\nVokal: ${c.g[1]}\nUslub: ${c.st[0]}\n(aisketch.uz)`;
-    copyText(msg);openChat(tgLink(msg));st.textContent=t.sent;
+    SEND[mode](c,st);
   };
 })();
 
@@ -1387,5 +1422,6 @@ castNames();
 renderDemo(false);
 try{const sv=localStorage.getItem("lang");if(sv==="ru"||(!sv&&/^ru/i.test(navigator.language)))setLang("ru");}catch(e){}
 </script>
+<script src="assets/winter/winter.js"></script>
 </body>
 </html>
