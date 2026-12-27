@@ -25,7 +25,7 @@
 .winter .hero-wrap::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:210px;z-index:0;pointer-events:none;background:url(hills.svg) 50%/100% 100% no-repeat}
 .winter .hero{padding-bottom:84px}
 .winter .stage{z-index:1}
-.winter .stage::before{content:"";position:absolute;left:-26%;top:-22%;width:52%;aspect-ratio:1;z-index:-1;pointer-events:none;background:radial-gradient(circle,#FFF8E6 0 8.6%,rgba(255,248,230,.34) 9%,rgba(190,214,255,.14) 30%,transparent 70%)}
+.winter .stage::before{content:"";position:absolute;left:-45%;top:-22%;width:52%;aspect-ratio:1;z-index:-1;pointer-events:none;background:radial-gradient(circle,#FFF8E6 0 8.6%,rgba(255,248,230,.34) 9%,rgba(190,214,255,.14) 30%,transparent 70%)}
 .winter .hero-wrap>.w-snow{z-index:3}
 .winter .hero-wrap .eyebrow.in{display:none}
 .winter .hero-wrap+.orn{display:none}
@@ -116,7 +116,7 @@ html:has(.letter[open]){overflow:hidden}
 @media (max-width:1240px){
   .w-archa.l{left:-6%}.w-archa.r{right:-4%}
   .winter .hero-wrap::before{background-position:calc(50% + 23vw) 100%;background-size:1400px auto}
-  .winter .stage::before{left:-7%}
+  .winter .stage::before{left:-40%}
 }
 @media (max-width:900px){
   .winter .hero-wrap{background:
